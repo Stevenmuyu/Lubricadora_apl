@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lubricadora - Aceites y Filtros Automotrices</title>
+    <style>
+        /* Reset y estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        
+        body {
+            color: #333;
+            background-color: #f5f5f5;
+            line-height: 1.5;
+        }
+        
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        ul {
+            list-style: none;
+        }
+        
+        .container {
+            width: 100%;
+            padding: 0 15px;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 8px 16px;
+            background-color: #0056b3;
+            color: white;
+            border-radius: 4px;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        
+        .btn:hover {
+            background-color: #004494;
+        }
+        
+        .btn-outline {
+            background-color: transparent;
+            border: 1px solid #0056b3;
+            color: #0056b3;
+        }
+        
+        .btn-outline:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            border-bottom: 1px solid #ddd;
+            padding: 10px 0;
+        }
+        
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #0056b3;
+        }
+        
+        nav ul {
+            display: flex;
+            gap: 20px;
+        }
+        
+        nav a {
+            font-weight: normal;
+            color: #333;
+            font-size: 14px;
+        }
+        
+        nav a:hover {
+            color: #0056b3;
+        }
+        
+        nav a.active {
+            color: #0056b3;
+            font-weight: bold;
+        }
+        
+        /* Main content */
+        main {
+            min-height: calc(100vh - 120px);
+        }
+        
+        /* Página de inicio */
+        .hero {
+            background-color: white;
+            padding: 40px 20px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .hero h1 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        
+        .hero p {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 25px;
+        }
+        
+        .hero-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        /* Página de catálogo */
+        .catalog-header {
+            background-color: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .catalog-header h1 {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 5px;
+        }
+        
+        .catalog-header p {
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .catalog-container {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 20px;
+            max-width: 1200px;
+            margin: 0 auto 40px;
+            padding: 0 15px;
+        }
+        
+        .filters {
+            background-color: white;
+            border-radius: 4px;
+            padding: 15px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .filters h3 {
+            margin-bottom: 15px;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .filter-group {
+            margin-bottom: 20px;
+        }
+        
+        .filter-group h4 {
+            margin-bottom: 10px;
+            color: #333;
+            font-size: 14px;
+            font-weight: normal;
+        }
+        
+        .search-box {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .filter-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+        
+        .filter-option label {
+            font-size: 14px;
+            color: #666;
+            margin-left: 8px;
+        }
+        
+        .filter-option input[type="radio"] {
+            margin: 0;
+        }
+        
+        .products-section {
+            padding: 0 5px;
+        }
+        
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+        
+        .product-header {
+            background-color: #0056b3;
+            color: white;
+            padding: 15px;
+            text-align: center;
+        }
+        
+        .product-brand {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .product-specs {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .product-info {
+            padding: 15px;
+        }
+        
+        .product-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #333;
+            font-size: 16px;
+        }
+        
+        .product-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .product-price {
+            font-size: 20px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .product-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .product-actions button {
+            flex: 1;
+            padding: 8px;
+            font-size: 14px;
+        }
+        
+        /* Página del carrito */
+        .cart-container {
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 40px;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .cart-container h1 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 24px;
+        }
+        
+        .cart-container p {
+            color: #666;
+            margin-bottom: 30px;
+            font-size: 16px;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: #f8f8f8;
+            color: #666;
+            text-align: center;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            font-size: 14px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .catalog-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-container {
+                flex-direction: column;
+                gap: 15px;
+                text-align: center;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-buttons .btn {
+                width: 200px;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header/Navegación -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">Lubricadora</div>
+            <nav>
+                <ul>
+                    <li><a href="#" id="nav-inicio" class="active">Inicio</a></li>
+                    <li><a href="#" id="nav-catalogo">Catálogo</a></li>
+                    <li><a href="#" id="nav-iniciar-sesion">Iniciar Sesión</a></li>
+                    <li><a href="#" id="nav-registrarse">Registrarse</a></li>
+                    <li><a href="#" id="nav-carrito">Carrito</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Contenido principal (se cambia dinámicamente) -->
+    <main id="main-content">
+        <!-- Sección de inicio (visible por defecto) -->
+        <section id="inicio-page" class="page">
+            <div class="hero">
+                <h1>Bienvenido a Lubricadora</h1>
+                <p>Tu distribuidor confiable de aceites, filtros y aditivos automotrices</p>
+                <div class="hero-buttons">
+                    <a href="#" id="btn-catalogo" class="btn">Ver Catálogo</a>
+                    <a href="#" id="btn-cotizacion" class="btn btn-outline">Solicitar Cotización</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección de catálogo (oculta por defecto) -->
+        <section id="catalogo-page" class="page" style="display: none;">
+            <div class="catalog-header">
+                <div class="container">
+                    <h1>Catálogo de Productos</h1>
+                    <p>Encuentra los mejores productos para tu vehículo</p>
+                </div>
+            </div>
+            
+            <div class="catalog-container">
+                <!-- Filtros -->
+                <aside class="filters">
+                    <h3>Filtros</h3>
+                    
+                    <div class="filter-group">
+                        <h4>Buscar</h4>
+                        <input type="text" class="search-box" placeholder="Buscar producto...">
+                    </div>
+                    
+                    <div class="filter-group">
+                        <button class="btn" id="limpiar-filtros" style="width: 100%;">Limpiar</button>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Tipo de Producto</h4>
+                        <div class="filter-option">
+                            <input type="radio" name="tipo" id="tipo-todas" checked>
+                            <label for="tipo-todas">Todas</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="tipo" id="tipo-aceite">
+                            <label for="tipo-aceite">Aceites</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="tipo" id="tipo-filtro">
+                            <label for="tipo-filtro">Filtros</label>
+                        </div>
+                    </div>
+                    
+                    <div class="filter-group">
+                        <h4>Marca</h4>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-todas" checked>
+                            <label for="marca-todas">Todas</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-castrol">
+                            <label for="marca-castrol">Castrol</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-valvoline">
+                            <label for="marca-valvoline">Valvoline</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-master">
+                            <label for="marca-master">Master</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-elite">
+                            <label for="marca-elite">Elite</label>
+                        </div>
+                        <div class="filter-option">
+                            <input type="radio" name="marca" id="marca-river">
+                            <label for="marca-river">River</label>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Productos -->
+                <div class="products-section">
+                    <div class="products-grid" id="productos-grid">
+                        <!-- Los productos se cargarán aquí mediante JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección del carrito (oculta por defecto) -->
+        <section id="carrito-page" class="page" style="display: none;">
+            <div class="cart-container">
+                <h1>Tu carrito está vacío</h1>
+                <p>Agrega productos al carrito para solicitar una cotización</p>
+                <a href="#" id="btn-ir-catalogo" class="btn">Ir al Catálogo</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Lubricadora. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Datos de productos para el catálogo
+        const productos = [
+            {
+                id: 1,
+                nombre: "Aceite Motor 5W-30 Sintético",
+                marca: "Castrol",
+                tipo: "aceite",
+                viscosidad: "5W-30",
+                categoria: "sintético",
+                precio: 45.99,
+                presentacion: "4L",
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 2,
+                nombre: "Aceite Motor 20W-50 Mineral",
+                marca: "Valvoline",
+                tipo: "aceite",
+                viscosidad: "20W-50",
+                categoria: "mineral",
+                precio: 28.99,
+                presentacion: "4L",
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 3,
+                nombre: "Aceite Motor 5W-30 Sintético",
+                marca: "Master",
+                tipo: "aceite",
+                viscosidad: "5W-30",
+                categoria: "sintético",
+                precio: 42.99,
+                presentacion: "4L",
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 4,
+                nombre: "Aceite Motor 5W-30 Sintético",
+                marca: "Elite",
+                tipo: "aceite",
+                viscosidad: "5W-30",
+                categoria: "sintético",
+                precio: 39.99,
+                presentacion: "4L",
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 5,
+                nombre: "Aceite Motor 5W-30 Sintético",
+                marca: "River",
+                tipo: "aceite",
+                viscosidad: "5W-30",
+                categoria: "sintético",
+                precio: 36.99,
+                presentacion: "4L",
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 6,
+                nombre: "Filtro de Aceite",
+                marca: "Castrol",
+                tipo: "filtro",
+                modelo: "OF-123",
+                compatibilidad: "Vehículos genéricos",
+                precio: 12.99,
+                colorHeader: "#0056b3"
+            },
+            {
+                id: 7,
+                nombre: "Filtro de Aire",
+                marca: "Valvoline",
+                tipo: "filtro",
+                modelo: "AF-456",
+                compatibilidad: "Vehículos genéricos",
+                precio: 15.99,
+                colorHeader: "#0056b3"
+            }
+        ];
+
+        // Estado de la aplicación
+        const appState = {
+            paginaActual: 'inicio',
+            carrito: []
+        };
+
+        // Elementos DOM principales
+        const navLinks = {
+            inicio: document.getElementById('nav-inicio'),
+            catalogo: document.getElementById('nav-catalogo'),
+            carrito: document.getElementById('nav-carrito'),
+            iniciarSesion: document.getElementById('nav-iniciar-sesion'),
+            registrarse: document.getElementById('nav-registrarse')
+        };
+
+        const pages = {
+            inicio: document.getElementById('inicio-page'),
+            catalogo: document.getElementById('catalogo-page'),
+            carrito: document.getElementById('carrito-page')
+        };
+
+        // Funciones de navegación
+        function mostrarPagina(pagina) {
+            // Ocultar todas las páginas
+            Object.values(pages).forEach(page => {
+                page.style.display = 'none';
+            });
+            
+            // Mostrar la página solicitada
+            pages[pagina].style.display = 'block';
+            
+            // Actualizar navegación activa
+            Object.keys(navLinks).forEach(key => {
+                if (navLinks[key]) {
+                    navLinks[key].classList.remove('active');
+                }
+            });
+            
+            if (navLinks[pagina]) {
+                navLinks[pagina].classList.add('active');
+            }
+            
+            // Actualizar estado
+            appState.paginaActual = pagina;
+            
+            // Si es la página de catálogo, cargar productos
+            if (pagina === 'catalogo') {
+                cargarProductos();
+            }
+        }
+
+        // Cargar productos en el catálogo
+        function cargarProductos(filtroTipo = 'todas', filtroMarca = 'todas') {
+            const productosGrid = document.getElementById('productos-grid');
+            productosGrid.innerHTML = '';
+            
+            // Filtrar productos según criterios
+            let productosFiltrados = productos;
+            
+            if (filtroTipo !== 'todas') {
+                productosFiltrados = productosFiltrados.filter(p => p.tipo === filtroTipo);
+            }
+            
+            if (filtroMarca !== 'todas') {
+                productosFiltrados = productosFiltrados.filter(p => p.marca.toLowerCase() === filtroMarca);
+            }
+            
+            // Generar tarjetas de productos
+            productosFiltrados.forEach(producto => {
+                const productCard = document.createElement('div');
+                productCard.className = 'product-card';
+                
+                // Contenido diferente para aceites vs filtros
+                let detalles = '';
+                if (producto.tipo === 'aceite') {
+                    detalles = `
+                        <div class="product-details">
+                            Viscosidad: ${producto.viscosidad}<br>
+                            ${producto.categoria}
+                        </div>
+                    `;
+                    
+                    productCard.innerHTML = `
+                        <div class="product-header" style="background-color: ${producto.colorHeader}">
+                            <div class="product-brand">${producto.marca}</div>
+                            <div class="product-specs">${producto.viscosidad} ${producto.presentacion}</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${producto.nombre}</div>
+                            ${detalles}
+                            <div class="product-price">$${producto.precio.toFixed(2)}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-outline" onclick="verDetalles(${producto.id})">Ver Detalles</button>
+                                <button class="btn" onclick="agregarAlCarrito(${producto.id})">Agregar</button>
+                            </div>
+                        </div>
+                    `;
+                } else {
+                    detalles = `
+                        <div class="product-details">
+                            Modelo: ${producto.modelo}<br>
+                            ${producto.compatibilidad}
+                        </div>
+                    `;
+                    
+                    productCard.innerHTML = `
+                        <div class="product-header" style="background-color: ${producto.colorHeader}">
+                            <div class="product-brand">${producto.marca}</div>
+                            <div class="product-specs">Filtro</div>
+                        </div>
+                        <div class="product-info">
+                            <div class="product-title">${producto.nombre}</div>
+                            ${detalles}
+                            <div class="product-price">$${producto.precio.toFixed(2)}</div>
+                            <div class="product-actions">
+                                <button class="btn btn-outline" onclick="verDetalles(${producto.id})">Ver Detalles</button>
+                                <button class="btn" onclick="agregarAlCarrito(${producto.id})">Agregar</button>
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                productosGrid.appendChild(productCard);
+            });
+        }
+
+        // Funciones para acciones de productos
+        function verDetalles(productoId) {
+            const producto = productos.find(p => p.id === productoId);
+            alert(`Detalles del producto:\n\nNombre: ${producto.nombre}\nMarca: ${producto.marca}\nPrecio: $${producto.precio.toFixed(2)}`);
+        }
+
+        function agregarAlCarrito(productoId) {
+            const producto = productos.find(p => p.id === productoId);
+            appState.carrito.push(producto);
+            alert(`"${producto.nombre}" ha sido agregado al carrito`);
+            
+            // Si estamos en la página del carrito, actualizarla
+            if (appState.paginaActual === 'carrito') {
+                actualizarCarrito();
+            }
+        }
+
+        function actualizarCarrito() {
+            // Esta función actualizaría la vista del carrito si tuviera productos
+            // Por ahora solo mostramos el mensaje de carrito vacío
+        }
+
+        // Inicialización de eventos
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navegación principal
+            navLinks.inicio.addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarPagina('inicio');
+            });
+            
+            navLinks.catalogo.addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarPagina('catalogo');
+            });
+            
+            navLinks.carrito.addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarPagina('carrito');
+            });
+            
+            navLinks.iniciarSesion.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Funcionalidad de Iniciar Sesión - En construcción');
+            });
+            
+            navLinks.registrarse.addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Funcionalidad de Registrarse - En construcción');
+            });
+            
+            // Botones de la página de inicio
+            document.getElementById('btn-catalogo').addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarPagina('catalogo');
+            });
+            
+            document.getElementById('btn-cotizacion').addEventListener('click', (e) => {
+                e.preventDefault();
+                alert('Para solicitar una cotización, agregue productos al carrito y luego solicite cotización desde allí.');
+            });
+            
+            // Botón "Ir al Catálogo" en la página del carrito
+            document.getElementById('btn-ir-catalogo').addEventListener('click', (e) => {
+                e.preventDefault();
+                mostrarPagina('catalogo');
+            });
+            
+            // Filtros del catálogo
+            document.getElementById('limpiar-filtros').addEventListener('click', () => {
+                document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                    if (radio.id.includes('todas')) {
+                        radio.checked = true;
+                    } else {
+                        radio.checked = false;
+                    }
+                });
+                cargarProductos();
+            });
+            
+            // Eventos para filtros de tipo
+            document.querySelectorAll('input[name="tipo"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const tipo = this.id.replace('tipo-', '');
+                    const marcaSeleccionada = document.querySelector('input[name="marca"]:checked');
+                    const marca = marcaSeleccionada ? marcaSeleccionada.id.replace('marca-', '') : 'todas';
+                    cargarProductos(tipo, marca);
+                });
+            });
+            
+            // Eventos para filtros de marca
+            document.querySelectorAll('input[name="marca"]').forEach(radio => {
+                radio.addEventListener('change', function() {
+                    const marca = this.id.replace('marca-', '');
+                    const tipoSeleccionado = document.querySelector('input[name="tipo"]:checked');
+                    const tipo = tipoSeleccionado ? tipoSeleccionado.id.replace('tipo-', '') : 'todas';
+                    cargarProductos(tipo, marca);
+                });
+            });
+            
+            // Inicializar la página
+            mostrarPagina('inicio');
+        });
+    </script>
+</body>
+</html>
